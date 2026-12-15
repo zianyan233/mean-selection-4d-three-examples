@@ -1,0 +1,15 @@
+$ python3 verification/check.py
+PASS: 4 roots, 7 leaf cells, 35 exact distributions, 875 moments
+PASS: exact square factorization, strict comparisons, 35 deformed-simplex counts
+PASS: finite rational control witness, optimal loss ratio = 15585/12943
+PASS: alternate direct moment replay on 7 exact moderate profiles
+PASS: both anchor identities on 486 exact scalar controls (including cutoffs)
+PASS: independent greedy root and split replay on 576 exact balanced profiles
+exit: 0
+$ python3 verification/mutation.py
+PASS: independent copy with one positive weight zeroed was rejected (exit 1)
+exit: 0
+$ python3 verification/emit_lean.py | diff - lean/MeanSelection43/Certificate.lean
+exit: 0
+$ python3 verification/emit_cover.py | diff - lean/MeanSelection43/Cover.lean
+exit: 0

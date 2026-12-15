@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp Three-Example Mean-Selection Constant in Four Dimensions}
+\author{Lane 42 research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the fixed-parameter cell $(d,n)=(4,3)$ of Hanneke, Moran,
+Shlimovich and Yehudayoff's COLT 2025 mean-selection question:
+$\mathcal F(4,3)=1+(11-\sqrt{13})/36$. The lower bound is the known
+deformed-simplex obstruction of Dewasurendra. The matching upper bound
+uses a seven-cell rational certificate for balanced probabilities and
+explicit moment identities for the other probability regimes.
+\end{abstract}
+
+\section{Problem and reduction}
+For a finite multiset $D\subset\R^4$, put $L_D(h)=|D|^{-1}\sum_{x\in D}\|h-x\|^2$,
+$L_D^\star=\min_hL_D(h)$, and $L_D^\star(3)=\min_{x,y,z\in D}L_D((x+y+z)/3)$,
+with repetition permitted. The supremum is over positive-variance datasets.
+\begin{theorem}
+For Question 1 of \cite{colt} at $d=4$ and $n=3$,
+$\mathcal F(4,3)=1+(11-\sqrt{13})/36$.
+\end{theorem}
+Translate by the empirical mean $\mu$. Expanding squares gives
+$L_D(h)=L_D^\star+\|h-\mu\|^2$. Over probabilities on the translated
+support with mean zero, minimize $\sum_i p_i\|x_i\|^2$. A minimizer
+exists by compactness and can be taken on at most five points: if more
+weights are positive, the corresponding $(1,x_i)\in\R^5$ are dependent.
+Move along the dependence, with sign chosen not to raise the objective,
+until a weight becomes zero, and iterate. The original empirical weights
+were feasible. It thus suffices to prove that for five points, allowing
+padding by copies of existing points with weight zero, there is a
+nonnegative integer count vector $K$ of sum three such that
+\[
+\Big\|\sum_i K_ix_i\Big\|^2\le C_* V,\qquad
+V=\sum_i p_i\|x_i\|^2,\quad \sum_i p_ix_i=0,\quad
+C_*=(11-\sqrt{13})/4 .
+\]
+Then divide by nine and use the loss identity. Zero-variance datasets
+are exact by repeating their sole distinct point.
+
+Write $M=\E KK^{\mathsf T}$ for a law on the 35 count vectors.
+For a vector $z$, the identity
+\begin{equation}\label{eq:moment}
+M=C\operatorname{diag}(p)+pz^{\mathsf T}+zp^{\mathsf T}
+\end{equation}
+implies that the expected squared sum is $CV$: both terms involving
+$p$ vanish by centering. Some legal count vector attains at most this
+expectation.
+
+\section{The balanced polytope}
+Sort weights decreasingly and suppose $p_1\le c=5/18$.
+Let $u_j$ be uniform on the first $j$ positions, set $p_6=0$, and write
+$p=\sum_{j=1}^5 d_ju_j$ with $d_j=j(p_j-p_{j+1})$. These coefficients
+are nonnegative and sum to one. Put $b_j=1/j-c$ for $j=1,2,3$, and
+$e_k=c-1/k$ for $k=4,5$; both are positive. Define
+\[
+v_{0k}=u_k,\qquad
+v_{jk}=\frac{e_k u_j+b_j u_k}{b_j+e_k}\quad(j>0).
+\]
+For each $t=0,1,2,3$, the root simplex has ordered vertex list
+\[
+(v_{04},\ldots,v_{t4},v_{t5},\ldots,v_{35}).
+\]
+For coverage, give the four rows supplies $c-p_1$, $b_1d_1$,
+$b_2d_2$, and $b_3d_3$, respectively. Give columns 4 and 5 the demands
+$e_4d_4$ and $e_5d_5$. The totals agree. Fill column 4 in row order,
+splitting the crossing row $t$ if needed, then put the rest in
+column 5. A flow of $f$ in $(j,k)$ contributes coefficient $f/e_k$
+to $v_{0k}$ if $j=0$, and $f(1/b_j+1/e_k)$ to $v_{jk}$ otherwise.
+Multiplying out recovers every coefficient $d_j$; the coefficients on
+the vertices sum to one. The supported vertices belong to root $t$,
+also when a demand is zero (choose an extreme crossing row).
+
+Refine root 0 by the three midpoint splits in the supplied certificate;
+leave roots 1--3 intact. A split $(i,j)$ uses zero-based positions and
+replaces vertex $i$ by the midpoint in its left child, or vertex $j$
+by that midpoint in its right child. The children cover the parent:
+move twice the smaller of the two coefficients onto the midpoint.
+There are seven leaves.
+
+In \path{verification/balanced_certificate.json}, each leaf supplies
+a common rational $z$ and one law per vertex. A count index is the
+zero-based lexicographic index of a triple $0\le i\le j\le k\le4$,
+interpreted as multiplicities. At every vertex, the entries are
+nonnegative, sum to one, and satisfy all 25 entries of
+\eqref{eq:moment} with $C=46/25$. The companion
+\path{verification/check.py} reconstructs the vertices and checks
+every entry, without an LP solver. Mix the five laws with the same
+coefficients as $p$ in a leaf: the right side of \eqref{eq:moment}
+is linear in $p$ for its common $z$. Finally $46/25<C_*$ since
+$(91/25)^2>13$.
+
+\section{Large weights: two anchors and a draw}
+Let $A$ be a random pair of anchors, $m_i$ their expected counts, and
+$U$ the sum of their vectors. If $p_i\ge2m_i/9$, independently sample
+the third point with probabilities $(9p_i-2m_i)/5$. They sum to one.
+By centering and expansion, the expected squared sum is
+\[
+\frac95V+\E\|U-\E U\|^2
+       +\frac15\|\E U\|^2-\frac25\sum_i m_i\|x_i\|^2 .
+\]
+If $p_1\ge4/9$, use two copies of point 1; the last three terms
+sum to zero. If $p_1\ge5/18$ and $p_2\ge1/6$, use $(1,1)$ with
+probability $1/4$ and $(1,2)$ with probability $3/4$.
+Then $m=(5/4,3/4,0,0,0)$. The variance is
+$(3/16)\|x_1-x_2\|^2$, and the last two terms give its negative.
+Both cases suffice since $9/5<C_*$.
+
+\section{One moderately heavy point}
+The remaining weights have $1/3<a=p_1<4/9$ and
+all four light masses $b_i<1/6$: the last inequality follows by
+failure of the preceding cases, and it forces $a>1/3$.
+Write $B=\sum_i b_i=1-a$, and put
+\[
+\begin{gathered}
+S=\sum_i\frac{b_i}{1-6b_i},\qquad
+s=\frac{4-9a}{(5/2-5a)S+B/2},\qquad C=\frac{9+2s}{5},\\
+T=\frac{9-C}{2},\qquad z_i=s\frac{b_i}{1-6b_i},\qquad z_h=T-sS .
+\end{gathered}
+\]
+Subscript $h$ denotes the heavy point. Use weight $w_{ij}=b_i z_j+z_i b_j$
+on $(h,i,j)$ for each unordered pair $i<j$, and
+$v_i=(a-2b_i)z_i+(z_h-C)b_i$ on $(h,h,i)$.
+By convexity of $b/(1-6b)$,
+$S\ge2(1-a)/(3a-1)$, so
+\[
+s\le\frac{2(4-9a)(3a-1)}{(1-a)(9-17a)}\le s_*,
+\qquad s_*=\frac{19-5\sqrt{13}}8 .
+\]
+The second inequality follows from the square identity, with
+$a_*=(35-2\sqrt{13})/69$,
+\[
+s_*(1-a)(9-17a)-2(4-9a)(3a-1)=(17s_*+54)(a-a_*)^2.
+\]
+Here $0<s_*<1/5$ and $sS\le (4-9a)/(5/2-5a)\le6/5$.
+Thus $z_h-C=9/5-3s/5-sS>0$ and all weights are nonnegative.
+
+For a direct moment check write $W=\sum_{i<j}w_{ij}$ and
+$N=W+\sum_i v_i$. Since $(1-6b_i)z_i=sb_i$,
+$W=s[(B-1/6)S+B/6]$. The light off-diagonals are $w_{ij}$.
+The light diagonals are $\sum_{j\ne i}w_{ij}+v_i=Cb_i+2b_i z_i$,
+and the heavy-light entries are $\sum_{j\ne i}w_{ij}+2v_i=a z_i+b_i z_h$,
+using $T+s=2C$. The actual heavy diagonal is $4N-3W$,
+whereas its desired value is $a(C+2z_h)=a(9-2sS)=4-3W$
+by the definition of $s$. The sum of all actual entries is $9N$,
+since each count vector sums to three, and the sum of the desired
+entries is $C+2T=9$. Thus $9N-9=4(N-1)$, proving normalization and
+\eqref{eq:moment}. Finally $C\le (9+2s_*)/5=C_*$.
+
+\section{Matching lower bound}
+We give the known construction of \cite{barrier} in rational-friendly
+coordinates. The heavy point $(1-a,0,0,0)$ has mass $a$, and the four
+lights $(-a,\sqrt{w}\,v_i)$ have mass $(1-a)/4$, where $w=3-6a$.
+The vectors $v_i$ are $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$.
+Take $a=a_*$ or a rational sequence approaching it. The weighted mean is
+zero and the variance is $V=(1-a)(9-17a)$. If the heavy count is $k$,
+the squared axial sum is $(k-3a)^2$. The squared tangential sum is
+$w(4\sum_i c_i^2-(3-k)^2)$ with $\sum_i c_i=3-k$. It is minimized
+by distinct lights and then equals $w(3-k)(k+1)$. The two middle
+costs tie; either exterior cost exceeds them by $12a-4>0$ near $a_*$.
+At $a_*$ the middle cost is $C_*V$, by the square identity above.
+For rational $a$ the weights are realized by finite multisets;
+the minimum of the four continuous formulas converges.
+This proves the lower bound for the actual supremum.
+
+\begin{thebibliography}{9}
+\bibitem{colt}
+S. Hanneke, S. Moran, A. Shlimovich and A. Yehudayoff.
+\emph{Open Problem: Data Selection for Regression Tasks}.
+COLT 2025, PMLR 291, 6225--6229, Question 1.
+\url{https://proceedings.mlr.press/v291/hanneke25e.html}.
+\bibitem{barrier}
+P. Dewasurendra. \emph{The Dimension Barrier in Mean Data Selection}.
+Preprint, 2026, Section 5.
+\url{https://github.com/andotheror/dimension-barrier-mean-data-selection}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the companion manuscript for the sharp upper bound at d=4, n=3."
+title: "Mean Selection in Four Dimensions: Reproduction Package"
+type: software
+authors:
+  - name: "Lane 42 research note"
+date-released: 2026-12-15
+version: "1.0"
+license: MIT
+preferred-citation:
+  type: manuscript
+  title: "The Sharp Three-Example Mean-Selection Constant in Four Dimensions"
+  authors:
+    - name: "Lane 42 research note"
+  year: 2026

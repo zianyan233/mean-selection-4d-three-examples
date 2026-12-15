@@ -1,0 +1,93 @@
+$ lean --version
+Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+exit: 0
+$ lake build
+⚠ [18379/18391] Replayed MeanSelection43.Certificate
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18380/18391] Ran MeanSelection43.Certificate:irArts
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18381/18391] Replayed MeanSelection43.Checks
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: MeanSelection43/Checks.lean:25:0: 'MeanSelection43.vertices_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Checks.lean:26:0: 'MeanSelection43.counts_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18382/18391] Ran MeanSelection43.Checks:irArts
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18383/18391] Replayed MeanSelection43.Moments
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: MeanSelection43/Moments.lean:131:0: 'MeanSelection43.balanced_leaf_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18384/18391] Ran MeanSelection43.Moments:irArts
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18385/18391] Replayed MeanSelection43.Cover
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: MeanSelection43/Cover.lean:125:0: 'MeanSelection43.balanced_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18386/18391] Ran MeanSelection43.Cover:irArts
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18387/18391] Built MeanSelection43.Algebra (45s)
+warning: MeanSelection43/Algebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Algebra.lean:73:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MeanSelection43/Algebra.lean:73:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: MeanSelection43/Algebra.lean:129:0: 'MeanSelection43.moderate_light_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:130:0: 'MeanSelection43.moderate_heavy_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:131:0: 'MeanSelection43.moderate_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:132:0: 'MeanSelection43.moderate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:133:0: 'MeanSelection43.moderate_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:134:0: 'MeanSelection43.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:135:0: 'MeanSelection43.lower_at_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeanSelection43/Algebra.lean:136:0: 'MeanSelection43.anchor_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18388/18391] Ran MeanSelection43.Algebra:irArts
+warning: MeanSelection43/Algebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18389/18391] Built MeanSelection43 (18s)
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Algebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Algebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: MeanSelection43.lean:16:0: 'MeanSelection43.balanced_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18390/18391] Ran MeanSelection43:irArts
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Algebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Algebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MeanSelection43/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18391 jobs).
+exit: 0
