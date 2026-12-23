@@ -1,5 +1,7 @@
 # The sharp three-example mean-selection constant in four dimensions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554459.svg)](https://doi.org/10.5281/zenodo.25554459)
+
 For the fixed parameters (d=4,n=3) in [COLT 2025 Question 1](https://proceedings.mlr.press/v291/hanneke25e.html),
 the exact loss ratio is
 
